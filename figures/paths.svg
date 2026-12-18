@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 350" role="img" aria-labelledby="title desc">
+<title id="title">DataMix and OptiMer training paths</title>
+<desc id="desc">DataMix sets a ratio before training a single model. OptiMer trains two branches from one base, subtracts the same base from each checkpoint, and tests weights on the resulting vectors. Both use an instruction update.</desc>
+<defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#605976"/></marker></defs>
+<rect width="1120" height="350" fill="#f8f7f2"/>
+<g font-family="Arial, sans-serif" font-size="22" fill="#211b37" text-anchor="middle">
+<g font-size="21" text-anchor="start" font-weight="bold"><text x="12" y="33" fill="#a04320">DataMix</text><text x="12" y="172" fill="#5438af">OptiMer</text></g>
+<path d="M12 128H1108" stroke="#d3cfdf" stroke-width="1.5"/>
+<g fill="none" stroke="#605976" stroke-width="2.2" marker-end="url(#ar)">
+<path d="M141 75H220"/><path d="M478 75H553"/><path d="M790 75H868"/>
+<path d="M141 240H175V201H220"/><path d="M141 240H175V280H220"/>
+<path d="M478 201H553"/><path d="M478 280H553"/>
+<path d="M790 201H825V239H868"/><path d="M790 280H825V239H868"/>
+</g>
+<g fill="#e7e4ed"><rect x="12" y="49" width="129" height="52"/><rect x="12" y="214" width="129" height="52"/><rect x="553" y="49" width="237" height="52"/><rect x="868" y="49" width="240" height="52"/></g>
+<rect x="220" y="49" width="258" height="52" fill="#f6ddca"/>
+<g fill="#d8ebe6"><rect x="220" y="175" width="258" height="52"/><rect x="220" y="254" width="258" height="52"/><rect x="553" y="175" width="237" height="52"/><rect x="553" y="254" width="237" height="52"/></g>
+<rect x="868" y="198" width="240" height="82" fill="#5637ae"/>
+<text x="76" y="83">Base</text><text x="349" y="83" fill="#883815" font-weight="bold">Set the data ratio</text>
+<text x="672" y="83">Train on the mix</text><text x="988" y="83">Add IT update</text>
+<text x="76" y="248">Base</text><text x="349" y="209">Train on Japanese</text><text x="349" y="288">Train on math</text>
+<text x="672" y="209">Japanese − base</text><text x="672" y="288">Math − base</text>
+<g fill="white"><text x="988" y="230" font-weight="bold">Test weights</text><text x="988" y="258" font-size="20">for both updates + IT</text></g>
+<text x="671" y="334" font-size="18" fill="#4c4763">Reusable changes in model parameters</text>
+</g></svg>

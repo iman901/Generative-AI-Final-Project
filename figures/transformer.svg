@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 404" role="img" aria-labelledby="title desc">
+<title id="title">A simplified transformer during inference</title>
+<desc id="desc">The merge leaves the token embedding and language model output head at the base. Attention and feed-forward matrices receive parameter updates. Rotary components are excluded. Residuals and normalization are omitted in this high-level diagram.</desc>
+<rect width="460" height="404" fill="#f8f7f2"/>
+<defs><marker id="head" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#574e70"/></marker></defs>
+<g stroke="#574e70" stroke-width="2" marker-end="url(#head)"><path d="M176 57V100"/><path d="M176 163V200"/><path d="M176 263V307"/><path d="M176 363V382"/></g>
+<g fill="#e7e4ed"><rect x="8" y="4" width="336" height="53"/><rect x="8" y="309" width="336" height="54"/></g>
+<g fill="#5536b1"><rect x="8" y="102" width="336" height="61"/><rect x="8" y="202" width="336" height="61"/></g>
+<g font-size="21" font-family="Arial, sans-serif" text-anchor="middle" fill="#211b37">
+<text x="176" y="38">Token embeddings</text><text x="176" y="139" fill="white">Self-attention projections</text>
+<text x="176" y="240" fill="white">Feed-forward matrices</text><text x="176" y="344">Language model head</text>
+<text x="176" y="400" font-size="18">Next-token scores</text>
+<g font-size="17" font-weight="bold"><text x="402" y="36">Keep</text><text x="402" y="343">Keep</text>
+<path d="M354 102H363V263H354" stroke="#5536b1" stroke-width="2" fill="none"/>
+<text x="409" y="174" fill="#5536b1">Merge</text><text x="409" y="196" fill="#5536b1">in each</text><text x="409" y="218" fill="#5536b1">block</text></g></g></svg>
