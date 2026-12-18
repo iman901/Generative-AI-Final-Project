@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OptiMer • Iman Asfaw • DS 6340</title>
+<style>
+:root{--paper:#f8f7f2;--ink:#211b37;--purple:#5637ae;--muted:#58536a;--rule:#d1ccdc;--teal:#006d62;--rust:#a6411d;--soft:#eee9fa;--mint:#97e6ce;--bar:3.25rem;font:clamp(14px,min(1.34vw,2.38vh),32px)/1.38 Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd,pre{margin:0}
+a{color:var(--purple);text-underline-offset:.15em}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--purple)}
+button,select{padding:.4rem .74rem;color:var(--ink);border:1px solid #aaa2c1;border-radius:.32rem;background:transparent;font-weight:600}
+button:hover,a:hover{background:#e5def7;color:#412590}
+button:disabled{opacity:.43;cursor:default}
+:focus-visible{outline:3px solid #da7623;outline-offset:3px}
+nav{position:fixed;left:0;right:0;bottom:0;background:white;display:flex;align-items:center;gap:.65rem;padding:0 4.8vw;height:var(--bar);font-size:.85rem;z-index:3;border-top:1px solid var(--rule)}
+nav button,nav select{border:0}
+nav select{max-width:40vw}
+nav .pos{margin-left:auto}
+#progress{position:absolute;top:-2px;left:0;height:3px;background:var(--purple)}
+#next,.cta{background:var(--purple);color:white;border-color:var(--purple)}
+#next:hover,.cta:hover{background:#3c2483}
+section{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar));padding:3.8rem 6.5vw 3.6rem;max-width:84rem;margin:auto}
+main{padding-bottom:var(--bar)}
+.js section:not(.current){display:none}
+section>header,section>footer{position:absolute;left:6.5vw;right:6.5vw;display:flex;align-items:center;justify-content:space-between}
+section>header{top:1.45rem;color:var(--purple);font-weight:bold;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}
+section>header span{color:var(--muted);letter-spacing:.04em}
+section>footer{bottom:1.2rem;color:var(--muted);font-size:.8rem}
+h1{font-size:6.9rem;line-height:1;letter-spacing:-.065em;margin-bottom:1rem}
+h2{font-size:2.48rem;letter-spacing:-.04em;line-height:1.1;margin-bottom:1rem}
+h3{font-size:1.27rem;line-height:1.25;letter-spacing:-.02em;margin-bottom:.46rem}
+p{font-size:1.23rem}
+p+p{margin-top:1rem}
+.lede{font-size:1.33rem;color:var(--muted);max-width:54em;margin-bottom:1.3rem}
+.small,.small p{font-size:1.04rem}
+.note{font-size:1rem;color:var(--muted)}
+.purple{color:var(--purple)}
+.positive{color:var(--teal)}
+.negative{color:var(--rust)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split>*{min-width:0}
+figure svg{width:100%;display:block}
+.dark{background:var(--ink);color:var(--paper);max-width:none;padding-left:max(7vw,calc(50vw - 32rem));padding-right:max(7vw,calc(50vw - 32rem))}
+.dark>header,.dark a{color:var(--mint)}
+.dark>header span,.dark>footer{color:#d1c8ec}
+#start p{font-size:2.35rem;line-height:1.16;max-width:26em;letter-spacing:-.024em}
+#start .presenter{font-size:1.25rem;margin-top:3.5rem}
+#start .presenter span{display:block;color:#cdc4e0;font-size:1rem;margin-top:.22rem}
+#start .jump{display:flex;gap:1.15rem;margin-top:2.2rem}
+#start button{color:white;border-color:#a99fc4;font-size:1rem}
+#start button:first-child{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+#start button:hover{background:#fff;color:var(--ink)}
+.eq{font:2rem/1.4 Georgia,'Times New Roman',serif;letter-spacing:.005em}
+.eq sub{font-size:60%}
+.eqbig{font-size:2.57rem;margin:1rem 0 1.35rem}
+hr{height:1px;border:0;background:var(--rule);margin:1.2rem 0}
+.rule{margin-top:1.3rem;padding-left:1rem;border-left:.28rem solid var(--teal)}
+#paths figure{max-width:55rem;width:100%;margin:.5rem auto 1rem}
+#layer figure{max-width:25.3rem}
+#layer .split{grid-template-columns:43% 1fr}
+pre{background:var(--ink);color:#fff;font:.98rem/1.58 Consolas,'Liberation Mono',monospace;padding:1.25rem;white-space:pre-wrap}
+pre b{color:var(--mint)}
+#search .split{grid-template-columns:1.4fr 1fr;gap:2rem}
+table{width:100%;border-collapse:collapse;font-size:1.14rem}
+td,th{border-bottom:1px solid var(--rule);text-align:right;padding:.74rem .58rem}
+th{font-size:.94rem;font-weight:600;color:var(--muted);line-height:1.25}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+#results td:nth-child(4),#results th:nth-child(4){color:var(--purple);font-weight:bold}
+#results td:last-child{color:var(--teal);font-weight:bold}
+#results td{font-size:1.3rem}
+#lab .split{grid-template-columns:minmax(0,38rem) minmax(0,1fr);gap:2rem}
+#lab .lede{margin-bottom:1rem}
+#lab table td,#lab table th{padding-top:.42rem;padding-bottom:.42rem}
+#lab table td{font-size:1.03rem}
+#lab table tr.picked{color:var(--purple);font-weight:bold;background:#eae5f9}
+#lab select{font-size:1rem;margin-left:.5em}
+#lab button{font-size:.91rem}
+#lab .controls,.actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+#lab .controls{justify-content:space-between}
+#lab .actions{margin-top:1rem}
+#lab #readout{margin:.9rem 0 0;min-height:3.95em;font-size:1.04rem}
+#lab .formula{margin-top:1.25rem;font:1.35rem Georgia,serif}
+input[type=range]{width:100%;margin:.5rem 0 .2rem;height:1.4rem}
+#plot{margin:.5rem 0 0}
+#plot svg{cursor:pointer}
+#lab #av{font-weight:bold;font-size:1.45rem}
+.output{color:var(--purple);font-weight:bold}
+#gap h3{margin-bottom:.85rem}
+.track{position:relative;background:#e4e0e9;height:1.4rem;margin:.5rem 0 1.4rem}
+.track span{display:block;height:100%;background:var(--teal)}
+.row{display:flex;justify-content:space-between;gap:.6rem;font-size:1.1rem}
+#gap .split,#time .split,#reuse .split{grid-template-columns:1.2fr 1fr}
+#time .hero{font-size:5.5rem;letter-spacing:-.07em;font-weight:700;line-height:1.06;color:var(--purple);margin-bottom:.6rem}
+#time .row{font-size:1.05rem}
+#time .track{height:1.05rem}
+#decision .split{align-items:start;gap:2rem;grid-template-columns:1.05fr 1fr}
+#decision td,#decision th{padding-top:.45rem;padding-bottom:.45rem}
+#decision .actions button{font-size:1rem}
+#decision .actions{margin:1rem 0}
+#decision output{font-weight:bold;color:var(--purple)}
+#verdict{font-size:1.02rem;margin:.55rem 0 0}
+#feedback{min-height:4rem;font-size:1.07rem}
+#decision .selected{background:var(--purple);color:white}
+#closing h2{font-size:3rem;max-width:20em}
+#closing p{max-width:46em}
+#closing strong{color:var(--mint)}
+#sources .refs{display:grid;gap:.92rem;font-size:1.06rem}
+#sources .refs p{font-size:1.01rem;margin:0}
+#sources .refs a{font-weight:600}
+.print{display:none}
+@media screen and (max-width:820px),screen and (max-aspect-ratio:11/10){
+:root{font-size:16px;--bar:3.5rem}
+section{padding:2rem 5vw;justify-content:flex-start;gap:0}
+section>header,section>footer{position:static;display:block;font-size:.75rem}
+section>header{margin-bottom:2rem}
+section>header span{display:none}section{padding-bottom:3rem}
+section>footer{margin-top:2rem}
+.split,#layer .split,#lab .split,#gap .split,#time .split,#search .split,#decision .split,#reuse .split{grid-template-columns:1fr;gap:1.5rem}
+h1{font-size:clamp(3.5rem,16vw,6rem)}
+#start p{font-size:1.7rem}
+#start .jump{gap:.4rem}
+#start button{font-size:.9rem}
+#start .presenter{margin-top:2rem}
+h2,#closing h2{font-size:1.95rem}
+p,.lede{font-size:1.08rem}
+nav{padding:0 2vw;gap:.1rem}
+nav select{width:34vw}nav{font-size:clamp(11px,3.2vw,14px)}
+#fs,.keys{display:none}
+nav button{padding:.45rem}
+.eq,.eqbig{font-size:clamp(1.2rem,5vw,1.85rem)}
+#paths figure,.scroll{overflow-x:auto}
+#paths figure:before,.scroll:before{display:block;content:"Swipe across to see the full comparison";font-size:.85rem;color:var(--muted);margin:0 0 .55rem}
+#paths figure svg{min-width:670px}
+#results table{min-width:610px}
+#time .hero{font-size:4.2rem}
+pre{font-size:clamp(.64rem,2.48vw,.9rem);padding:.72rem}
+#lab .controls{gap:0}
+#lab select{font-size:.88rem}
+#lab .controls label{font-size:.85rem}
+#lab .row{font-size:.95rem}
+td,th,#lab table td,#lab table th{font-size:.84rem;padding:.55rem .2rem}
+#decision .actions button{font-size:.95rem}
+#decision .split{gap:.9rem}
+}
+@page{size:1280px 720px;margin:0}
+@media print{
+:root{font-size:17px;--bar:0rem}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body,main{margin:0;padding:0}
+.js main section,section{display:flex!important;height:720px;min-height:0;max-width:none;break-after:page}
+section:last-child{break-after:auto}
+nav,.jump,#start .jump,.screen,#lab button,#decision .actions{display:none}
+.print{display:block}
+}
+</style>
+</head>
+<body>
+<noscript>Enable JavaScript for interactive controls. You can still read the text and tables below.</noscript>
+<main>
+<section id="start" data-title="Introduction" class="dark current">
+<header>DS 6340 / Generative AI <span>Paper Group 3.3</span></header>
+<h1>OptiMer</h1>
+<p>Can we change how much each dataset influences a transformer after training?</p>
+<p class="presenter">Iman Asfaw<span>Research by Haiyue Song, Huy Hien Vu and Masao Utiyama, EMNLP 2026</span></p>
+<div class="jump"><button data-go="paths">Start presentation</button><button data-go="lab">Try the weight demo</button></div>
+<footer>Vanderbilt University</footer>
+</section>
+<section id="paths" data-title="Training paths">
+<header>Problem and contribution <span>Training paths</span></header>
+<h2>When does the team choose the mix?</h2>
+<p class="lede">Continual pre-training (CPT) gives an existing model more text to learn from. With a fixed mix, testing a different ratio can require another training run.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 350" role="img" aria-labelledby="title desc">
+<title id="title">DataMix and OptiMer training paths</title>
+<desc id="desc">DataMix sets a ratio before training a single model. OptiMer trains two branches from one base, subtracts the same base from each checkpoint, and tests weights on the resulting vectors. Both use an instruction update.</desc>
+<defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#605976"/></marker></defs>
+<rect width="1120" height="350" fill="#f8f7f2"/>
+<g font-family="Arial, sans-serif" font-size="22" fill="#211b37" text-anchor="middle">
+<g font-size="21" text-anchor="start" font-weight="bold"><text x="12" y="33" fill="#a04320">DataMix</text><text x="12" y="172" fill="#5438af">OptiMer</text></g>
+<path d="M12 128H1108" stroke="#d3cfdf" stroke-width="1.5"/>
+<g fill="none" stroke="#605976" stroke-width="2.2" marker-end="url(#ar)">
+<path d="M141 75H220"/><path d="M478 75H553"/><path d="M790 75H868"/>
+<path d="M141 240H175V201H220"/><path d="M141 240H175V280H220"/>
+<path d="M478 201H553"/><path d="M478 280H553"/>
+<path d="M790 201H825V239H868"/><path d="M790 280H825V239H868"/>
+</g>
+<g fill="#e7e4ed"><rect x="12" y="49" width="129" height="52"/><rect x="12" y="214" width="129" height="52"/><rect x="553" y="49" width="237" height="52"/><rect x="868" y="49" width="240" height="52"/></g>
+<rect x="220" y="49" width="258" height="52" fill="#f6ddca"/>
+<g fill="#d8ebe6"><rect x="220" y="175" width="258" height="52"/><rect x="220" y="254" width="258" height="52"/><rect x="553" y="175" width="237" height="52"/><rect x="553" y="254" width="237" height="52"/></g>
+<rect x="868" y="198" width="240" height="82" fill="#5637ae"/>
+<text x="76" y="83">Base</text><text x="349" y="83" fill="#883815" font-weight="bold">Set the data ratio</text>
+<text x="672" y="83">Train on the mix</text><text x="988" y="83">Add IT update</text>
+<text x="76" y="248">Base</text><text x="349" y="209">Train on Japanese</text><text x="349" y="288">Train on math</text>
+<text x="672" y="209">Japanese − base</text><text x="672" y="288">Math − base</text>
+<g fill="white"><text x="988" y="230" font-weight="bold">Test weights</text><text x="988" y="258" font-size="20">for both updates + IT</text></g>
+<text x="671" y="334" font-size="18" fill="#4c4763">Reusable changes in model parameters</text>
+</g></svg>
+</figure>
+<p class="small">Both paths include an instruction-tuning (IT) update. OptiMer can reuse each dataset’s update when the target changes.</p>
+<footer>Song et al. (2026), Figure 1 and §§3–4. Two example datasets.</footer>
+</section>
+<section id="layer" data-title="Transformer">
+<header>Technical mechanism <span>Transformer</span></header>
+<h2>Which transformer weights change?</h2>
+<div class="split"><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 404" role="img" aria-labelledby="title desc">
+<title id="title">A simplified transformer during inference</title>
+<desc id="desc">The merge leaves the token embedding and language model output head at the base. Attention and feed-forward matrices receive parameter updates. Rotary components are excluded. Residuals and normalization are omitted in this high-level diagram.</desc>
+<rect width="460" height="404" fill="#f8f7f2"/>
+<defs><marker id="head" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#574e70"/></marker></defs>
+<g stroke="#574e70" stroke-width="2" marker-end="url(#head)"><path d="M176 57V100"/><path d="M176 163V200"/><path d="M176 263V307"/><path d="M176 363V382"/></g>
+<g fill="#e7e4ed"><rect x="8" y="4" width="336" height="53"/><rect x="8" y="309" width="336" height="54"/></g>
+<g fill="#5536b1"><rect x="8" y="102" width="336" height="61"/><rect x="8" y="202" width="336" height="61"/></g>
+<g font-size="21" font-family="Arial, sans-serif" text-anchor="middle" fill="#211b37">
+<text x="176" y="38">Token embeddings</text><text x="176" y="139" fill="white">Self-attention projections</text>
+<text x="176" y="240" fill="white">Feed-forward matrices</text><text x="176" y="344">Language model head</text>
+<text x="176" y="400" font-size="18">Next-token scores</text>
+<g font-size="17" font-weight="bold"><text x="402" y="36">Keep</text><text x="402" y="343">Keep</text>
+<path d="M354 102H363V263H354" stroke="#5536b1" stroke-width="2" fill="none"/>
+<text x="409" y="174" fill="#5536b1">Merge</text><text x="409" y="196" fill="#5536b1">in each</text><text x="409" y="218" fill="#5536b1">block</text></g></g></svg>
+</figure><div>
+<h3>Inside a self-attention head</h3>
+<div class="eq">Q = XW<sub>Q</sub></div>
+<p>Each token’s hidden state contributes a row of X. The query matrix W<sub>Q</sub> helps determine which earlier tokens matter.</p>
+<hr>
+<p>OptiMer can change W<sub>Q</sub> before inference. The transformer then computes attention as usual with the merged parameters.</p>
+<p class="note">The authors also exclude rotary components. This diagram omits residual paths and normalization.</p>
+</div></div>
+<footer>Vaswani et al. (2017), §3.2. Song et al. (2026), §4.2.</footer>
+</section>
+<section id="merge" data-title="Vector arithmetic">
+<header>Technical mechanism <span>Distribution vectors</span></header>
+<h2>What does each dataset change?</h2>
+<p class="lede">Subtract the same pretrained checkpoint from each trained copy. The difference, τ, records the change in every corresponding parameter.</p>
+<div class="eq purple">τ<sub>i</sub> = θ<sub>CPT,i</sub> − θ<sub>base</sub> &nbsp; &nbsp; τ<sub>IT</sub> = θ<sub>IT</sub> − θ<sub>base</sub></div>
+<div class="eq eqbig">θ<sub>merge</sub> = θ<sub>base</sub> + <span class="positive">α<sub>IT</sub>τ<sub>IT</sub></span> + <span class="purple">Σ<sub>i</sub> α<sub>i</sub>τ<sub>i</sub></span></div>
+<hr>
+<div class="split small"><div><h3>One coefficient per update</h3><p>Each α scales a whole vector. The coefficients can sum to more than one, so reading them as percentages can mislead.</p></div>
+<div><h3>How the authors merge</h3><p>DARE-Linear randomly drops some changes and scales the survivors by 1/(1 − p), where p is the drop probability, before adding them.</p></div></div>
+<footer>Song et al. (2026), equations 1–2 and §4.2. Ilharco et al. (2023). Yu et al. (2024).</footer>
+</section>
+<section id="search" data-title="Weight search">
+<header>Technical mechanism <span>Bayesian optimization</span></header>
+<h2>How does OptiMer choose the weights?</h2>
+<p class="lede">The Tree-structured Parzen Estimator (TPE) uses earlier scores to decide which combination to try next.</p>
+<div class="split">
+<pre aria-label="OptiMer search pseudocode"><b>history</b> ← empty
+<b>for</b> t = 1 … 100:
+  <b>if</b> t ≤ 20: α ← random weights
+  <b>else</b>: α ← TPE.propose(history)
+  M ← DARE_Linear(base, deltas, α)
+  s ← score(M, first 100 per task)
+  history.add(α, reference(M), s)
+<b>top</b> ← 3 best candidates by score
+<b>return</b> best M in top by score
+       on first 300 per task</pre>
+<div class="small">
+<h3>Which candidates look promising?</h3>
+<p>TPE estimates how often a combination appears among high scorers, ℓ(α), versus the rest, g(α). It favors a high ℓ(α)/g(α) ratio.</p>
+<hr>
+<p><b>Main search bounds</b></p>
+<div class="eq" style="font-size:1.5rem">α<sub>IT</sub> ∈ [0.3, 1.0]<br>α<sub>CPT,i</sub> ∈ [0, 1]</div>
+</div></div>
+<footer>Song et al. (2026), Algorithm 1 and §4.2. Bergstra et al. (2011). Each score uses proxy tasks.</footer>
+</section>
+<section id="lab" data-title="Weight demo">
+<header>Interactive demo <span>Parameter search</span></header>
+<h2>Does a larger IT weight help every task?</h2>
+<p class="lede">With the English weight at 1.0, move the IT weight from 0.6 to 0.9. Compare code with math.</p>
+<div class="split">
+<div><div class="controls">
+<label for="metric">Plot <select id="metric"><option value="HumanEval">HumanEval</option><option value="GSM8K">GSM8K</option><option value="Avg">Mean</option><option value="JA_LB">Japanese</option></select></label>
+<label for="alpha">α<sub>IT</sub> = <output id="av" class="output">0.6</output></label></div>
+<figure id="plot"></figure>
+<input class="screen" aria-label="Instruction vector coefficient" type="range" id="alpha" min="0" max="10" step="1" value="6">
+<div class="row note"><span>0.0</span><span>IT coefficient</span><span>1.0</span></div>
+</div>
+<div>
+<table aria-label="Scores at the selected instruction coefficient"><thead><tr><th>Measure</th><th>Score</th><th>Δ vs 0.6</th></tr></thead><tbody id="metrics"></tbody></table>
+<div class="actions"><button id="best" class="cta">Find best setting</button><button id="reset">Reset</button></div>
+<p id="readout" aria-live="polite"></p>
+<p class="print note">At 0.9, HumanEval falls to 8.54 and GSM8K scores 80.36. Math peaks at 0.7.</p>
+</div></div>
+<footer>Song et al. (2026), Table 6. All 11 points come from the English-only sweep. No interpolation or live inference.</footer>
+</section>
+<section id="results" data-title="Main results">
+<header>Evidence <span>Main results</span></header>
+<h2>OptiMer leads in all three comparisons</h2>
+<p class="lede">The authors used Gemma 3 27B and one example per prompt. They combined 16 benchmarks into nine equally weighted scores, counting eight Japanese tasks as one.</p>
+<div class="scroll"><table aria-label="Mean benchmark scores and gains over equal DataMix">
+<thead><tr><th>CPT datasets</th><th>Equal<br>DataMix</th><th>DataMix with<br>learned ratios</th><th>OptiMer</th><th>Gain over<br>equal mix</th></tr></thead>
+<tbody>
+<tr><td>Japanese + math</td><td>67.86</td><td>68.70</td><td>69.98</td><td>+2.12</td></tr>
+<tr><td>Japanese + code</td><td>67.23</td><td>67.44</td><td>69.68</td><td>+2.45</td></tr>
+<tr><td>Japanese + Chinese + math</td><td>63.71</td><td>68.66</td><td>70.37</td><td>+6.66</td></tr>
+</tbody></table></div>
+<p class="rule">The authors also retrained mixed models using ratios derived from OptiMer. In the three-dataset case, this reduces the lead to <strong>1.71 points</strong>.</p>
+<footer>Song et al. (2026), Table 1. Gains use reported averages. Higher scores are better.</footer>
+</section>
+<section id="gap" data-title="Score breakdown">
+<header>Critique <span>Benchmark sensitivity</span></header>
+<h2>How much does one coding test matter?</h2>
+<p class="lede">In the three-dataset comparison, the HumanEval score jumps from 32.32 to 67.07. That single change adds about 3.86 points to the nine-score mean.</p>
+<div class="split"><div>
+<h3>OptiMer’s lead over equal DataMix</h3>
+<br>
+<div class="row"><span>All nine scores</span><b>+6.66</b></div>
+<div class="track"><span style="width:95.14%"></span></div>
+<div class="row"><span>Eight scores without HumanEval</span><b>+3.15</b></div>
+<div class="track"><span style="width:45%;background:#5637ae"></span></div>
+<p class="note">Both bars start at zero and use the same scale in benchmark points.</p>
+</div><div><h3>What counts as a failure?</h3>
+<p>In one example, DataMix sorts the correct list elements but adds trailing Markdown. The evaluator rejects the code.</p>
+<p class="small">A useful follow-up would score both raw and cleaned outputs under the same rule for every model.</p>
+</div></div>
+<footer>Calculation from Table 1, Japanese + Chinese + math. Table 9 illustrates one failure.</footer>
+</section>
+<section id="time" data-title="Search cost">
+<header>Evidence <span>Computational cost</span></header>
+<h2>What gets faster?</h2>
+<div class="split">
+<div><div class="hero">15–35×</div>
+<h3>Faster ratio search in the paper</h3>
+<p>Both approaches still train on about one billion tokens per dataset. The savings come when the team wants a different mix.</p>
+<p class="note">Evaluation takes 89.8% of an OptiMer trial. Merging takes the other 10.2%.</p></div>
+<div><h3>Two datasets, after initial training</h3>
+<br>
+<div class="row"><span>One DataMix attempt</span><b>129.3 h</b></div>
+<div class="track"><span style="width:100%;background:#756b89"></span></div>
+<div class="row"><span>100 OptiMer trials</span><b>8.5 h</b></div>
+<div class="track"><span style="width:6.574%;background:#5637ae"></span></div>
+<p class="note">Figure 2 gives these times. Section 5.1 lists 128.9 and 8.6 hours. Both comparisons give about 15×.</p></div>
+</div>
+<footer>Song et al. (2026), Figure 2 and §5.1. The comparison excludes initial training and uses different trial counts.</footer>
+</section>
+<section id="reuse" data-title="Retargeting">
+<header>Application <span>Changing objectives</span></header>
+<h2>What if the target changes?</h2>
+<p class="lede">The authors reused English, math, Japanese and Chinese updates. Each new objective got a separate 100-trial search with no additional CPT.</p>
+<div class="split"><div>
+<table aria-label="Selected benchmarks by search objective"><thead><tr><th>Search target</th><th>C-Eval<br>Chinese</th><th>HumanEval<br>Code</th></tr></thead>
+<tbody><tr><td>English</td><td>62.93</td><td>44.51</td></tr><tr><td>Math</td><td>58.99</td><td>4.88</td></tr><tr><td>Japanese</td><td>62.85</td><td class="positive"><b>68.29</b></td></tr><tr><td>Chinese</td><td class="positive"><b>63.60</b></td><td class="negative"><b>11.59</b></td></tr></tbody></table>
+</div><div>
+<h3>Would the tradeoff be worth it?</h3>
+<p>Compared with the Japanese objective, the Chinese objective gains <b class="positive">0.75</b> points on C-Eval and loses <b class="negative">56.70</b> on HumanEval.</p>
+<p class="small">A bilingual coding assistant would need a minimum coding score before the team picks a winner.</p>
+</div></div>
+<footer>Song et al. (2026), Table 2. These are individual scores. Its printed averages differ from the nine-column means.</footer>
+</section>
+<section id="decision" data-title="Class decision">
+<header>Audience question <span>Application</span></header>
+<h2>Which model would you pilot for a tutor?</h2>
+<p class="lede">A Japanese math tutor must explain solutions clearly in Japanese. Would you choose the higher overall score? Take 15 seconds and name one risk.</p>
+<div class="split"><div>
+<table aria-label="Japanese and math test scores"><thead><tr><th>Measure</th><th>DataMix</th><th>OptiMer</th></tr></thead>
+<tbody><tr><td>All nine</td><td>67.86</td><td><b>69.98</b></td></tr><tr><td>Japanese</td><td><b>73.34</b></td><td>72.53</td></tr><tr><td>Math</td><td>83.62</td><td><b>84.46</b></td></tr></tbody></table>
+<div class="actions" role="group" aria-label="Pick a pilot"><button data-choice="mix">DataMix</button><button data-choice="opt">OptiMer</button><button data-choice="test">Test both</button></div>
+<p id="feedback" aria-live="polite">Pick a response to compare your reasoning.</p></div>
+<div>
+<h3>Change the grading priorities</h3>
+<label for="priority" class="row"><span>Japanese <output id="ja">50%</output></span><span>Math <output id="ma">50%</output></span></label>
+<input id="priority" type="range" min="0" max="100" value="50" step="1" aria-label="Share of score assigned to Japanese">
+<div class="actions"><button data-level="30">30% Japanese</button><button data-level="70">70% Japanese</button><button data-level="50">Reset</button></div>
+<p class="small">OptiMer minus DataMix</p>
+<p class="eq output" id="diff" aria-live="polite">+0.015</p>
+<p class="note" id="verdict"></p>
+</div></div>
+<footer>Classroom scoring exercise from Table 1, Japanese + math. Changing the rubric leaves both models unchanged.</footer>
+</section>
+<section class="dark" id="closing" data-title="Recommendation">
+<header>Conclusion <span>Next test</span></header>
+<h2>Test both models on math problems written in Japanese</h2>
+<p><strong>For the tutor,</strong> use fresh questions. Have bilingual reviewers score the math and the clarity of each explanation without seeing the model name. Require both to pass.</p>
+<p><strong>For the method,</strong> compare OptiMer with an independently tuned data mixture under the same compute budget. Repeat the search with several seeds.</p>
+<p>OptiMer lets a team revisit its choices after training. The value depends on whether the evaluation measures what users need.</p>
+<footer>Proposed follow-up informed by Song et al. (2026), §§4–5 and Limitations.</footer>
+</section>
+<section id="sources" data-title="Sources">
+<header>Further reading <span>References</span></header>
+<h2>Sources and supporting material</h2>
+<div class="refs">
+<p>Song, H., Vu, H. H., &amp; Utiyama, M. (2026). <a href="https://aclanthology.org/2026.emnlp-main.1090/">OptiMer: Optimal Distribution Vector Merging Is Better than Data Mixing for Continual Pre-Training</a>. EMNLP, pp. 25034–25054. The method and experimental results come from this paper.</p>
+<p>Vaswani et al. (2017). <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> explains the attention projections that the merge can change.</p>
+<p>Ilharco et al. (2023). <a href="https://arxiv.org/abs/2212.04089">Editing Models with Task Arithmetic</a> explains how subtraction isolates a parameter update.</p>
+<p>Xie et al. (2023). <a href="https://arxiv.org/abs/2305.10429">DoReMi</a> uses a smaller model to choose a data mix for a larger training run.</p>
+<p>Yu et al. (2024). <a href="https://arxiv.org/abs/2311.03099">Language Models are Super Mario</a> introduces the drop-and-rescale operation behind DARE.</p>
+<p>Bergstra et al. (2011). <a href="https://papers.nips.cc/paper/4443-algorithms-for-hyper-parameter-optimization">Algorithms for Hyper-Parameter Optimization</a> explains how TPE guides search.</p>
+</div>
+<footer><a href="https://github.com/iman901/Generative-AI-Final-Project">Project repository</a> <span>Iman Asfaw / DS 6340</span></footer>
+</section>
+</main>
+<nav aria-label="Presentation controls">
+<div id="progress"></div>
+<select id="toc" aria-label="Go to section"></select>
+<button id="fs">Full screen</button>
+<span class="pos" aria-live="polite" id="count"></span>
+<button id="back" aria-label="Previous section">← Back</button>
+<button id="next" aria-label="Next section">Next →</button>
+</nav>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const pages=Array.from(document.querySelectorAll("section"));
+const pageList=$("toc");
+const sections=pages.map(p=>p.id);
+let current=0;
+pages.forEach((p,i)=>pageList.add(new Option((i+1)+". "+p.dataset.title,p.id)));
+function show(id){
+  current=Math.max(0,sections.indexOf(id));
+  pages.forEach((p,i)=>p.classList.toggle("current",i===current));
+  pageList.value=sections[current];
+  $("count").textContent=(current+1)+" / "+pages.length;
+  $("back").disabled=!current;
+  $("next").textContent=current===pages.length-1?"Restart":"Next →";
+  $("progress").style.width=(current+1)/pages.length*100+"%";
+  document.title=pages[current].dataset.title+" • OptiMer • Iman Asfaw";
+  window.scrollTo(0,0);
+}
+function go(id){location.hash=id;}
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+$("next").onclick=()=>go(sections[(current+1)%pages.length]);
+$("back").onclick=()=>go(sections[Math.max(0,current-1)]);
+pageList.onchange=()=>{go(pageList.value);pageList.blur();};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+if(!document.fullscreenEnabled) $("fs").hidden=true;
+$("fs").onclick=async()=>{
+  try{if(document.fullscreenElement) await document.exitFullscreen();else await document.documentElement.requestFullscreen();}
+  catch(e){$("fs").textContent="Use browser full screen";}
+};
+document.addEventListener("fullscreenchange",()=>{$("fs").textContent=document.fullscreenElement?"Exit full screen":"Full screen";});
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches("input, select, textarea"))return;
+  const target={ArrowLeft:current-1,ArrowRight:current+1,PageDown:current+1,PageUp:current-1,Home:0,End:pages.length-1}[e.key];
+  if(target!==undefined){e.preventDefault();if(sections[target])go(sections[target]);}
+});
+// These four series are a direct subset of Table 6. Each index is a measured
+// value of alpha_IT in tenths. We never predict scores between measurements.
+const series={
+ "Avg": [
+  42.11,
+  45.55,
+  50.63,
+  56.12,
+  60.96,
+  64.65,
+  66.36,
+  64.49,
+  61.31,
+  58.39,
+  39.17
+ ],
+ "HumanEval": [
+  0.0,
+  0.0,
+  1.83,
+  20.73,
+  45.12,
+  64.63,
+  66.46,
+  50.61,
+  28.05,
+  8.54,
+  1.83
+ ],
+ "GSM8K": [
+  29.42,
+  43.14,
+  54.81,
+  65.2,
+  73.16,
+  77.41,
+  80.82,
+  82.64,
+  80.82,
+  80.36,
+  14.86
+ ],
+ "JA_LB": [
+  39.02,
+  40.8,
+  41.35,
+  42.13,
+  42.15,
+  42.55,
+  42.11,
+  41.92,
+  49.43,
+  54.3,
+  54.36
+ ]
+};
+const labels={Avg:"Mean",HumanEval:"HumanEval",GSM8K:"GSM8K",JA_LB:"Japanese"};
+const fmt=(v,d=2)=> (v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(d);
+const peak=arr=>arr.indexOf(Math.max(...arr));
+function draw(){
+  const i=Number($("alpha").value),key=$("metric").value, data=series[key];
+  const top=peak(data), score=data[i];
+  $("av").textContent=(i/10).toFixed(1);
+  $("alpha").setAttribute("aria-valuetext",(i/10).toFixed(1));
+  let svg='<svg viewBox="0 0 620 265" role="img" aria-label="'+labels[key]+' scores, selected '+score.toFixed(2)+' at IT weight '+i/10+'" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" font-size="17" fill="#423957">';
+  const x=j=>47+j*54, y=v=>226-2*v;
+  for(let k=0;k<=100;k+=20){
+    svg+='<path d="M47 '+y(k)+'H587" stroke="#d3cfe0"/><text x="37" y="'+(y(k)+6)+'" text-anchor="end">'+k+'</text>';
+  }
+  svg+='<path d="M'+x(i)+' 20V226" stroke="#5637ae" stroke-dasharray="5 4" stroke-width="1.5"/>';
+  svg+='<polyline points="'+data.map((s,j)=>x(j)+','+y(s)).join(" ")+'" fill="none" stroke="#9382cb" stroke-width="3"/>';
+  data.forEach((s,j)=>{
+    svg+='<text x="'+x(j)+'" y="251" text-anchor="middle" fill="'+(i===j?"#522ea8":"#595269")+'" font-weight="'+(i===j?"bold":"normal")+'">'+(j/10).toFixed(1)+'</text>';
+    svg+='<circle cx="'+x(j)+'" cy="'+y(s)+'" r="'+(j===i?9:5)+'" fill="'+(j===i?"#5637ae":"#f8f7f2")+'" stroke="#5637ae" stroke-width="3"/>';
+  });
+  svg+='<text x="'+x(i)+'" y="'+(y(score)-18)+'" stroke="#f8f7f2" stroke-width="6" paint-order="stroke" text-anchor="middle" font-size="21" font-weight="bold" fill="#5637ae">'+score.toFixed(2)+'</text></svg>';
+  $("plot").innerHTML=svg;
+  $("metrics").innerHTML=Object.keys(labels).map(k=>{
+    const diff=series[k][i]-series[k][6];
+    return '<tr class="'+(k===key?'picked':'')+'"><td>'+labels[k]+'</td><td>'+series[k][i].toFixed(2)+'</td><td class="'+(diff>0?'positive':diff<0?'negative':'')+'">'+fmt(diff)+'</td></tr>';
+  }).join("");
+  $("readout").textContent= i===top ? "This is the highest "+labels[key]+" score among the 11 settings. Change the plotted measure to see if the peak moves." : labels[key]+" is "+(data[top]-score).toFixed(2)+" points below its best observed score. Try another weight or find the peak.";
+}
+$("alpha").oninput=$("metric").onchange=draw;
+$("best").onclick=()=>{$("alpha").value=peak(series[$("metric").value]);draw();};
+$("reset").onclick=()=>{$("alpha").value=6;$("metric").value="HumanEval";draw();};
+$("plot").onclick=e=>{
+  const rect=$("plot").querySelector("svg").getBoundingClientRect();
+  $("alpha").value=Math.round(((e.clientX-rect.left)/rect.width*620-47)/54);draw();
+};
+// Rerank the two Table 1 models at a user-selected Japanese evaluation share.
+// Use integer hundredths of points to avoid spurious changes of sign.
+function reweight(){
+  const p=Number($("priority").value), gap=(p*(7253-7334)+(100-p)*(8446-8362))/10000;
+  $("ja").textContent=p+"%"; $("ma").textContent=100-p+"%";
+  $("priority").setAttribute("aria-valuetext",p+" percent Japanese");
+  $("diff").textContent=fmt(gap,3)+" points";
+  $("verdict").textContent=(gap>0?"OptiMer leads":gap<0?"DataMix leads":"Tie")+" under this rule. The lead flips near 51% Japanese. Tiny differences may reflect noise.";
+}
+$("priority").oninput=reweight;
+const choices={
+  mix:"DataMix leads on Japanese. Its math score is lower. Would it still explain the steps correctly in Japanese?",
+  opt:"OptiMer leads overall and on math. Its Japanese score is lower. A higher average alone cannot establish tutoring quality.",
+  test:"I would test both. Separate scores cannot tell us whether an explanation is clear and mathematically correct in Japanese."
+};
+const buttons=Array.from(document.querySelectorAll("[data-choice]"));
+function choose(key){
+  buttons.forEach(b=>{b.classList.toggle("selected",b.dataset.choice===key);b.setAttribute("aria-pressed",String(b.dataset.choice===key));});
+  $("feedback").textContent=choices[key]||"Pick a response to compare your reasoning.";
+}
+buttons.forEach(b=>b.onclick=()=>choose(b.dataset.choice));
+document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{
+  $("priority").value=b.dataset.level;
+  if(b.dataset.level==="50") choose("");
+  reweight();
+});
+draw();reweight();choose("");
+document.documentElement.classList.add("js");
+show(location.hash.slice(1));
+</script>
+</body></html>
