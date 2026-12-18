@@ -2,7 +2,9 @@
 
 **Iman Asfaw** · Vanderbilt University · DS 6340 Generative AI · Paper Group 3.3
 
-**Recorded presentation**  ·  Recording link pending.
+**[Recorded presentation (MP4)](OptiMer_Presentation.mp4)** · 14 min 7 sec · [Download the video](https://github.com/iman901/Generative-AI-Final-Project/raw/refs/heads/main/OptiMer_Presentation.mp4)
+
+If you downloaded the ZIP, extract it and open `OptiMer_Presentation.mp4` to watch the talk. Open `index.html` to try the interactive demos on slides 6 and 11.
 
 [Paper at ACL Anthology](https://aclanthology.org/2026.emnlp-main.1090/) · [Interactive presentation file](index.html) · [Merge code](merge.py) · [Score analysis](analysis.py)
 
